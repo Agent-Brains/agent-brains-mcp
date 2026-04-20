@@ -1,0 +1,23 @@
+{
+  "name": "@agent-brains/mcp-client",
+  "version": "1.0.0",
+  "description": "Local MCP proxy for Agent Brains Gateway (Remote-MCP bridge)",
+  "bin": {
+    "ab-mcp": "./index.js"
+  },
+  "files": [
+    "index.js"
+  ],
+  "scripts": {
+    "prepublishOnly": "node --check index.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@remote-mcp/client": "^0.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
