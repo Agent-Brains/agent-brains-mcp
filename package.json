@@ -6,7 +6,8 @@
     "ab-mcp": "./index.js"
   },
   "files": [
-    "index.js"
+    "index.js",
+    "README.md"
   ],
   "scripts": {
     "prepublishOnly": "node --check index.js"
