@@ -8,14 +8,11 @@ void (async () => {
 
   const remoteUrl = process.env.REMOTE_MCP_URL || 'http://api.agent-brains.com/remote-mcp';
 
-  // Collect headers from HTTP_HEADER_* env vars
-  // e.g. HTTP_HEADER_Authorization=API-Key foo  →  { Authorization: 'API-Key foo' }
-  const headers = {};
-  for (const [key, value] of Object.entries(process.env)) {
-    if (key.startsWith('HTTP_HEADER_')) {
-      headers[key.slice('HTTP_HEADER_'.length)] = value || '';
-    }
+  if (!process.env.AGENT_BRAINS_API_KEY) {
+    throw new Error('AGENT_BRAINS_API_KEY environment variable is not set');
   }
+
+  const headers = {};
 
   headers['Authorization'] = `Bearer ${process.env.AGENT_BRAINS_API_KEY}`;
 
