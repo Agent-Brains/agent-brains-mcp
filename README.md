@@ -4,6 +4,8 @@ Local MCP proxy that connects any stdio-based MCP client (Claude Desktop, Cursor
 
 ## Prerequisites
 
+Recommended: Node.js 20+ (Node.js 18+ is supported).
+
 Generate an API key at **https://docs.agent-brains.com/integrations/access-api-key**.
 
 ## Configuration
@@ -58,5 +60,5 @@ AGENT_BRAINS_API_KEY="<your-api-key>" npx @agent-brains/mcp-client
 
 | Variable | Default | Description |
 |---|---|---|
-| `REMOTE_MCP_URL` | `http://api.agent-brains.com/remote-mcp` | Gateway URL |
+| `REMOTE_MCP_URL` | `https://api.agent-brains.com/remote-mcp` | Gateway URL |
 | `AGENT_BRAINS_API_KEY` | — | API key for authentication |

@@ -1,6 +1,6 @@
 {
   "name": "@agent-brains/mcp-client",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Local MCP proxy for Agent Brains Gateway (Remote-MCP bridge)",
   "homepage": "https://github.com/Agent-Brains/agent-brains-mcp#readme",
   "bugs": {
