@@ -1,6 +1,6 @@
 {
   "name": "@agent-brains/mcp-client",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Local MCP proxy for Agent Brains Gateway (Remote-MCP bridge)",
   "homepage": "https://github.com/Agent-Brains/agent-brains-mcp#readme",
   "bugs": {
@@ -13,21 +13,34 @@
   "license": "ISC",
   "author": "",
   "type": "commonjs",
-  "main": "index.js",
+  "main": "dist/index.js",
   "bin": {
-    "ab-mcp": "index.js"
+    "ab-mcp": "dist/index.js"
   },
   "files": [
-    "index.js",
+    "dist",
     "README.md"
   ],
   "scripts": {
-    "prepublishOnly": "node --check index.js"
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test:unit": "tsx --test test/retry-policy.test.ts test/diagnostics.test.ts test/remote-client.test.ts",
+    "test:integration": "npm run build && tsx --test test/stdio.integration.test.ts",
+    "test": "npm run test:unit && npm run test:integration",
+    "verify:pack": "tsx scripts/verify-pack.ts",
+    "verify": "npm test && npm run verify:pack",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run verify"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0",
     "@remote-mcp/client": "^0.1.0"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.7.0"
+  },
   "engines": {
     "node": ">=18"
   },
